@@ -1,0 +1,102 @@
+{
+  "sourceSha": "75628d073f8bd86e82314764d36a55f9b1762438",
+  "sourceSha256": "0bc20379035e7a8e27991d2b532437b0fefa8a42efbf191e836d9d0a890d1617",
+  "openapi": "3.0.3",
+  "components": {
+    "schemas": {
+      "Heartbeat": {
+        "type": "object",
+        "required": [
+          "heartbeatId",
+          "observedAt"
+        ],
+        "properties": {
+          "heartbeatId": {
+            "type": "string"
+          },
+          "observedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "Telemetry": {
+        "type": "object",
+        "required": [
+          "sampleId",
+          "sampledAt",
+          "metrics",
+          "appHealth"
+        ],
+        "properties": {
+          "sampleId": {
+            "type": "string"
+          },
+          "sampledAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "metrics": {
+            "$ref": "#/components/schemas/MetricSet"
+          },
+          "appHealth": {
+            "type": "string",
+            "enum": [
+              "healthy",
+              "unhealthy",
+              "unknown"
+            ]
+          }
+        }
+      },
+      "MetricSet": {
+        "type": "object",
+        "required": [
+          "cpuPct",
+          "ramPct",
+          "diskPct"
+        ],
+        "properties": {
+          "cpuPct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "nullable": true
+          },
+          "ramPct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "nullable": true
+          },
+          "diskPct": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "nullable": true
+          }
+        }
+      },
+      "AgentAck": {
+        "type": "object",
+        "required": [
+          "accepted",
+          "duplicate",
+          "receivedAt"
+        ],
+        "properties": {
+          "accepted": {
+            "type": "boolean"
+          },
+          "duplicate": {
+            "type": "boolean"
+          },
+          "receivedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    }
+  }
+}
