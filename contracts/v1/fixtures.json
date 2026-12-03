@@ -1,0 +1,420 @@
+{
+  "metadata": {
+    "synthetic": true,
+    "version": "1.0.0-draft.1",
+    "note": "Not real operational data; tokens deliberately unusable; times fixed for deterministic tests."
+  },
+  "session": {
+    "accessToken": "NOT-A-REAL-TOKEN",
+    "displayName": "Fixture IT Lead",
+    "roles": [
+      "IT Lead"
+    ],
+    "allowedActions": []
+  },
+  "overview": {
+    "openCount": 1,
+    "pendingRequestCount": 1,
+    "pendingIncidentCount": 1,
+    "onlineCount": 2,
+    "deviceCount": 3,
+    "trend": [
+      {
+        "at": "2026-12-03T07:00:00Z",
+        "value": 1
+      }
+    ],
+    "queue": [
+      {
+        "incidentId": "inc-demo-01",
+        "title": "Demo application unhealthy",
+        "deviceId": "demo-01",
+        "pcName": "LAB-DEMO-01",
+        "ip": "192.0.2.10",
+        "severity": "Cao",
+        "workflowState": "Chờ phê duyệt",
+        "cpuPct": 23,
+        "ramPct": 42,
+        "detectedAt": "2026-12-03T07:00:00Z",
+        "expiresAt": "2026-12-03T08:00:00Z",
+        "requestId": "req-demo-01",
+        "allowedActions": [
+          "approve",
+          "reject"
+        ]
+      }
+    ]
+  },
+  "devices": {
+    "items": [
+      {
+        "deviceId": "demo-01",
+        "pcName": "LAB-DEMO-01",
+        "ip": "192.0.2.10",
+        "online": true,
+        "cpuPct": 23,
+        "ramPct": 42,
+        "sampledAt": "2026-12-03T07:00:00Z",
+        "incidentId": "inc-demo-01",
+        "allowedActions": []
+      },
+      {
+        "deviceId": "demo-02",
+        "pcName": "LAB-DEMO-02",
+        "ip": "192.0.2.11",
+        "online": false,
+        "cpuPct": null,
+        "ramPct": null,
+        "sampledAt": null,
+        "incidentId": null,
+        "allowedActions": []
+      },
+      {
+        "deviceId": "demo-03",
+        "pcName": "LAB-DEMO-03",
+        "ip": "192.0.2.12",
+        "online": true,
+        "cpuPct": 23,
+        "ramPct": 42,
+        "sampledAt": "2026-12-03T07:00:00Z",
+        "incidentId": null,
+        "allowedActions": []
+      }
+    ],
+    "hasMore": false
+  },
+  "deviceDetail": {
+    "device": {
+      "deviceId": "demo-01",
+      "pcName": "LAB-DEMO-01",
+      "ip": "192.0.2.10",
+      "online": true,
+      "cpuPct": 23,
+      "ramPct": 42,
+      "sampledAt": "2026-12-03T07:00:00Z",
+      "incidentId": "inc-demo-01",
+      "allowedActions": []
+    },
+    "lastSeenAt": "2026-12-03T07:00:00Z",
+    "diskPct": 51,
+    "appHealth": "unhealthy",
+    "cpuTrend": [
+      {
+        "at": "2026-12-03T07:00:00Z",
+        "value": 23
+      }
+    ],
+    "ramTrend": [
+      {
+        "at": "2026-12-03T07:00:00Z",
+        "value": 42
+      }
+    ],
+    "diskTrend": [
+      {
+        "at": "2026-12-03T07:00:00Z",
+        "value": 51
+      }
+    ],
+    "incidents": [
+      {
+        "incidentId": "inc-demo-01",
+        "title": "Demo application unhealthy",
+        "deviceId": "demo-01",
+        "pcName": "LAB-DEMO-01",
+        "ip": "192.0.2.10",
+        "severity": "Cao",
+        "workflowState": "Chờ phê duyệt",
+        "cpuPct": 23,
+        "ramPct": 42,
+        "detectedAt": "2026-12-03T07:00:00Z",
+        "expiresAt": "2026-12-03T08:00:00Z",
+        "requestId": "req-demo-01",
+        "allowedActions": [
+          "approve",
+          "reject"
+        ]
+      }
+    ]
+  },
+  "incidents": {
+    "items": [
+      {
+        "incidentId": "inc-demo-01",
+        "title": "Demo application unhealthy",
+        "deviceId": "demo-01",
+        "pcName": "LAB-DEMO-01",
+        "ip": "192.0.2.10",
+        "severity": "Cao",
+        "workflowState": "Chờ phê duyệt",
+        "cpuPct": 23,
+        "ramPct": 42,
+        "detectedAt": "2026-12-03T07:00:00Z",
+        "expiresAt": "2026-12-03T08:00:00Z",
+        "requestId": "req-demo-01",
+        "allowedActions": [
+          "approve",
+          "reject"
+        ]
+      }
+    ],
+    "hasMore": false
+  },
+  "incidentDetail": {
+    "incident": {
+      "incidentId": "inc-demo-01",
+      "title": "Demo application unhealthy",
+      "deviceId": "demo-01",
+      "pcName": "LAB-DEMO-01",
+      "ip": "192.0.2.10",
+      "severity": "Cao",
+      "workflowState": "Chờ phê duyệt",
+      "cpuPct": 23,
+      "ramPct": 42,
+      "detectedAt": "2026-12-03T07:00:00Z",
+      "expiresAt": "2026-12-03T08:00:00Z",
+      "requestId": "req-demo-01",
+      "allowedActions": [
+        "approve",
+        "reject"
+      ]
+    },
+    "events": [
+      {
+        "occurredAt": "2026-12-03T07:00:00Z",
+        "title": "Demo health alert",
+        "description": "Synthetic event, not a real incident",
+        "metrics": {
+          "cpuPct": 23,
+          "ramPct": 42,
+          "diskPct": 51
+        },
+        "snapshotAt": "2026-12-03T07:00:00Z",
+        "evidenceRefs": [
+          {
+            "evidenceId": "ev-demo-01",
+            "name": "Synthetic health check",
+            "redactedPreview": "Synthetic fixture: health check unavailable",
+            "expired": false
+          }
+        ],
+        "screenshotBase64": null
+      }
+    ],
+    "evidenceRefs": [
+      {
+        "evidenceId": "ev-demo-01",
+        "name": "Synthetic health check",
+        "redactedPreview": "Synthetic fixture: health check unavailable",
+        "expired": false
+      }
+    ],
+    "diagnosis": "Fixture only: app health unavailable",
+    "proposedAction": "Review demo service status",
+    "taskStatus": null,
+    "probeResult": null
+  },
+  "taskSuccessProbeFail": {
+    "incident": {
+      "incidentId": "inc-demo-01",
+      "title": "Demo application unhealthy",
+      "deviceId": "demo-01",
+      "pcName": "LAB-DEMO-01",
+      "ip": "192.0.2.10",
+      "severity": "Cao",
+      "workflowState": "Đang xác minh",
+      "cpuPct": 23,
+      "ramPct": 42,
+      "detectedAt": "2026-12-03T07:00:00Z",
+      "expiresAt": "2026-12-03T08:00:00Z",
+      "requestId": "req-demo-01",
+      "allowedActions": []
+    },
+    "events": [
+      {
+        "occurredAt": "2026-12-03T07:00:00Z",
+        "title": "Demo health alert",
+        "description": "Synthetic event, not a real incident",
+        "metrics": {
+          "cpuPct": 23,
+          "ramPct": 42,
+          "diskPct": 51
+        },
+        "snapshotAt": "2026-12-03T07:00:00Z",
+        "evidenceRefs": [
+          {
+            "evidenceId": "ev-demo-01",
+            "name": "Synthetic health check",
+            "redactedPreview": "Synthetic fixture: health check unavailable",
+            "expired": false
+          }
+        ],
+        "screenshotBase64": null
+      }
+    ],
+    "evidenceRefs": [
+      {
+        "evidenceId": "ev-demo-01",
+        "name": "Synthetic health check",
+        "redactedPreview": "Synthetic fixture: health check unavailable",
+        "expired": false
+      }
+    ],
+    "diagnosis": null,
+    "proposedAction": null,
+    "taskStatus": "succeeded",
+    "probeResult": "failed"
+  },
+  "request": {
+    "requestId": "req-demo-01",
+    "incidentId": "inc-demo-01",
+    "target": "demo-01",
+    "service": "DEMO_SERVICE_PLACEHOLDER",
+    "action": "restart_demo_service",
+    "proposer": "fixture-operator",
+    "expiresAt": "2026-12-03T08:00:00Z",
+    "status": "pending",
+    "allowedActions": [
+      "approve",
+      "reject"
+    ],
+    "blockedReason": null
+  },
+  "decision": {
+    "decision": "approve"
+  },
+  "replay": {
+    "incidentId": "inc-demo-01",
+    "deviceId": "demo-01",
+    "events": [
+      {
+        "occurredAt": "2026-12-03T07:00:00Z",
+        "title": "Demo health alert",
+        "description": "Synthetic event, not a real incident",
+        "metrics": {
+          "cpuPct": 23,
+          "ramPct": 42,
+          "diskPct": 51
+        },
+        "snapshotAt": "2026-12-03T07:00:00Z",
+        "evidenceRefs": [
+          {
+            "evidenceId": "ev-demo-01",
+            "name": "Synthetic health check",
+            "redactedPreview": "Synthetic fixture: health check unavailable",
+            "expired": false
+          }
+        ],
+        "screenshotBase64": null
+      }
+    ]
+  },
+  "weekly": {
+    "weekStart": "2026-11-30T00:00:00+07:00",
+    "weekEnd": "2026-12-07T00:00:00+07:00",
+    "scope": "fixture",
+    "audience": "IT Lead",
+    "status": "fixture",
+    "baseline": null,
+    "average": {
+      "cpuPct": 23,
+      "ramPct": 42,
+      "diskPct": 51
+    },
+    "cpuTrend": [
+      {
+        "at": "2026-12-03T07:00:00Z",
+        "value": 23
+      }
+    ],
+    "ramTrend": [
+      {
+        "at": "2026-12-03T07:00:00Z",
+        "value": 42
+      }
+    ],
+    "diskForecast": null,
+    "diskTrend": [
+      {
+        "at": "2026-12-03T07:00:00Z",
+        "value": 51
+      }
+    ],
+    "forecastAt": null,
+    "reportAt": "2026-12-03T07:00:00Z",
+    "summary": [
+      "Synthetic fixture only"
+    ],
+    "insights": []
+  },
+  "heartbeat": {
+    "heartbeatId": "hb-fixture-01",
+    "observedAt": "2026-12-03T07:00:00Z"
+  },
+  "telemetry": {
+    "sampleId": "sample-fixture-01",
+    "sampledAt": "2026-12-03T07:00:00Z",
+    "metrics": {
+      "cpuPct": 23,
+      "ramPct": 42,
+      "diskPct": 51
+    },
+    "appHealth": "unhealthy"
+  },
+  "ack": {
+    "accepted": true,
+    "duplicate": false,
+    "receivedAt": "2026-12-03T07:00:00Z"
+  },
+  "duplicateAck": {
+    "accepted": true,
+    "duplicate": true,
+    "receivedAt": "2026-12-03T07:00:00Z"
+  },
+  "emptyDevices": {
+    "items": [],
+    "hasMore": false
+  },
+  "errors": {
+    "400": {
+      "code": "INVALID_INPUT",
+      "message": "Synthetic INVALID_INPUT",
+      "traceId": "fixture-400"
+    },
+    "401": {
+      "code": "UNAUTHENTICATED",
+      "message": "Synthetic UNAUTHENTICATED",
+      "traceId": "fixture-401"
+    },
+    "403": {
+      "code": "FORBIDDEN",
+      "message": "Synthetic FORBIDDEN",
+      "traceId": "fixture-403"
+    },
+    "404": {
+      "code": "NOT_FOUND",
+      "message": "Synthetic NOT_FOUND",
+      "traceId": "fixture-404"
+    },
+    "409": {
+      "code": "CONFLICT",
+      "message": "Synthetic CONFLICT",
+      "traceId": "fixture-409"
+    },
+    "410": {
+      "code": "EXPIRED",
+      "message": "Synthetic EXPIRED",
+      "traceId": "fixture-410"
+    },
+    "429": {
+      "code": "RATE_LIMITED",
+      "message": "Synthetic RATE_LIMITED",
+      "traceId": "fixture-429"
+    },
+    "503": {
+      "code": "UNAVAILABLE",
+      "message": "Synthetic UNAVAILABLE",
+      "traceId": "fixture-503"
+    }
+  }
+}
