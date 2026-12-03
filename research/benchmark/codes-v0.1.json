@@ -1,0 +1,18 @@
+[
+  "app_recovered",
+  "app_unhealthy",
+  "app_verification_failed",
+  "cpu_background",
+  "cpu_normal",
+  "cpu_saturation",
+  "cpu_transient",
+  "disk_growth",
+  "disk_io_pressure",
+  "disk_low_space",
+  "disk_normal",
+  "insufficient_evidence",
+  "memory_cache",
+  "memory_growth",
+  "memory_normal",
+  "memory_pressure"
+]
