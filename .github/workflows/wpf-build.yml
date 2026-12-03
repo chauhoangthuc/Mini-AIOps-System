@@ -1,0 +1,33 @@
+name: WPF Windows build
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - "ChatOps/**"
+      - ".github/workflows/wpf-build.yml"
+  pull_request:
+    paths:
+      - "ChatOps/**"
+      - ".github/workflows/wpf-build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-wpf:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Show environment
+        run: dotnet --info
+      - name: Restore WPF
+        run: dotnet restore ChatOps/ChatOps.csproj
+      - name: Build WPF
+        run: dotnet build ChatOps/ChatOps.csproj -c Release --no-restore -warnaserror
