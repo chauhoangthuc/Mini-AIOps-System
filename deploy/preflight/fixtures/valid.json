@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "logical_host_id": "LAB-WIN-01",
+  "os_edition": "Windows 11 Pro",
+  "os_build": 22631,
+  "architecture": "x64",
+  "ram_gib": 8,
+  "free_disk_gib": 30,
+  "dotnet_sdks": [
+    "10.0.100"
+  ],
+  "desktop_runtimes": [
+    "10.0.0"
+  ],
+  "python_version": "3.13.0",
+  "artifact_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}
