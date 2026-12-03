@@ -1,0 +1,48 @@
+{
+  "baseline": "44a8c259ce7c23c137d2aad704aaf8e74877a1e3",
+  "method": "runChecks function executed on exact GitHub-fetched source strings and generated manifest in JS tool; CLI wrapper not run on Windows or CI",
+  "results": [
+    {
+      "id": "QA-030",
+      "status": "PASS"
+    },
+    {
+      "id": "QA-031",
+      "status": "PASS"
+    },
+    {
+      "id": "QA-032",
+      "status": "PASS"
+    },
+    {
+      "id": "QA-033",
+      "status": "PASS"
+    },
+    {
+      "id": "QA-034",
+      "status": "PASS"
+    },
+    {
+      "id": "QA-035",
+      "status": "PASS"
+    },
+    {
+      "id": "QA-036",
+      "status": "PASS"
+    },
+    {
+      "id": "QA-037",
+      "status": "PASS"
+    }
+  ],
+  "limitations": "No product runtime, no server-side or endpoint safety behavior proven",
+  "build": {
+    "url": "https://github.com/chauhoangthuc/Mini-AIOps-System/actions/runs/47051745499",
+    "head": "9a0b67392a71e7387569a6136cd30b99e669b2de",
+    "job": 144065133256,
+    "status": "PASS",
+    "warnings": 0,
+    "errors": 0,
+    "selectedSdk": "11.0.100"
+  }
+}
