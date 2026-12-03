@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "ChatOps Guardian API",
-    "version": "1.0.0-draft.1",
+    "version": "1.0.0-draft.2",
     "description": "Review proposal, based on WPF 44a8c259 and Q07/Q13/RFC #15. JSON camelCase; UTC/ISO 8601 timestamps with offset; null missing measurements, [] empty collections. User and agent tokens separate; HTTPS LAN; no execution API."
   },
   "servers": [
@@ -2503,7 +2503,22 @@
           "expired": {
             "type": "boolean"
           }
-        }
+        },
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "expired": { "type": "boolean", "enum": [true] },
+              "redactedPreview": { "type": "string", "nullable": true, "enum": [null] }
+            }
+          },
+          {
+            "type": "object",
+            "properties": {
+              "expired": { "type": "boolean", "enum": [false] }
+            }
+          }
+        ]
       },
       "TimelineEvent": {
         "type": "object",
