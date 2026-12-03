@@ -1,0 +1,35 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "code",
+    "citations",
+    "next_step"
+  ],
+  "properties": {
+    "status": {
+      "enum": [
+        "diagnosed",
+        "abstain"
+      ]
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^[a-z_]+$"
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "next_step": {
+      "enum": [
+        "manual_review"
+      ]
+    }
+  }
+}
