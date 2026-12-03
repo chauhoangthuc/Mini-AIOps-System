@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Text.Json.Serialization;
 
 namespace ChatOps.Model;
@@ -6,11 +7,30 @@ public sealed record Session(string AccessToken, string DisplayName, string[] Ro
 public sealed record Page<T>(T[] Items, bool HasMore);
 public sealed record PointSample(DateTimeOffset At, double? Value);
 public sealed record MetricSet(double? CpuPct, double? RamPct, double? DiskPct);
+public enum SampleFreshness { Fresh, Stale }
 public sealed record Device(string DeviceId, string PcName, string Ip, bool Online,
     double? CpuPct, double? RamPct, DateTimeOffset? SampledAt, string? IncidentId, string[] AllowedActions)
 {
-    [JsonIgnore] public string Connection => Online ? "Online" : "Offline";
-    [JsonIgnore] public string Freshness => Online ? "" : "Dữ liệu cũ";
+    // The current wire contract has no freshness field. Only local fixture data sets this property.
+    [JsonIgnore] public SampleFreshness? FixtureFreshness { get; init; }
+    [JsonIgnore] public string Connection => Online ? "Đang kết nối" : "Mất kết nối";
+    [JsonIgnore] public string Freshness => (SampledAt, FixtureFreshness) switch
+    {
+        (null, _) when CpuPct is null && RamPct is null => "Chưa có dữ liệu",
+        (null, _) => "Chưa xác định",
+        (_, SampleFreshness.Fresh) => "Dữ liệu mới",
+        (_, SampleFreshness.Stale) => "Dữ liệu cũ",
+        _ => "Chưa xác định"
+    };
+    [JsonIgnore] public string SampleTime => DisplayTime(SampledAt);
+    [JsonIgnore] public string Cpu => DisplayPercent(CpuPct);
+    [JsonIgnore] public string Ram => DisplayPercent(RamPct);
+
+    internal static string DisplayTime(DateTimeOffset? stamp) =>
+        stamp?.ToString("dd/MM/yyyy HH:mm:ss zzz", CultureInfo.InvariantCulture) ?? "— Chưa có dữ liệu";
+
+    internal static string DisplayPercent(double? value) =>
+        value is double percent ? $"{percent:0.#}%" : "— Chưa có dữ liệu";
 }
 public sealed record DeviceDetail(Device Device, DateTimeOffset? LastSeenAt, double? DiskPct,
     string AppHealth, PointSample[] CpuTrend, PointSample[] RamTrend, PointSample[] DiskTrend, Incident[] Incidents);
