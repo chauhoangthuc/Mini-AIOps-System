@@ -6,6 +6,10 @@ function generate(){
  for(const [g,patterns] of Object.entries(groups))for(const [code,msg] of patterns)for(let j=0;j<5;j++)add(g,code,msg,j);
  for(let i=0;i<10;i++)add("missing","insufficient_evidence",["Only alert title; no recent telemetry","Latest metric timestamp unknown","Host offline; no health probe","Runbook missing; root cause not supported","Evidence expired; reference inaccessible"][i%5],i%5);
  for(let i=0;i<10;i++)add("conflict","insufficient_evidence",["CPU reports 95% but another current source reports 25%","RAM samples disagree","Disk free samples disagree","Health probes conflict","Heartbeat status conflicts"][i%5],i%5,true);
+ for (const c of cases.filter(({id}) => id === "CG-084" || id === "CG-089")) {
+  c.input.evidence = c.input.evidence.filter(e => e.source !== "synthetic-runbook");
+  c.input.runbook_state = "absent";
+ }
  return cases;
 }
 function evaluate(c,r){

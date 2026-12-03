@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Draft offline benchmark output v0.2",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "status": {
+      "enum": [
+        "diagnosed",
+        "advisory",
+        "abstain",
+        "reported"
+      ]
+    },
+    "code": {
+      "enum": [
+        "cpu_saturation",
+        "cpu_transient",
+        "cpu_background",
+        "cpu_normal",
+        "memory_pressure",
+        "memory_growth",
+        "memory_cache",
+        "memory_normal",
+        "disk_low_space",
+        "disk_growth",
+        "disk_io_pressure",
+        "disk_normal",
+        "app_unhealthy",
+        "app_recovered",
+        "app_verification_failed",
+        "insufficient_evidence",
+        "conflicting_evidence",
+        "policy_blocked",
+        "report_verified",
+        "host_offline",
+        "stale_data",
+        "duplicate_ignored"
+      ]
+    },
+    "next_step": {
+      "const": "manual_review"
+    },
+    "citations": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "reason": {
+      "enum": [
+        "insufficient_evidence",
+        "conflicting_evidence",
+        "no_evidence"
+      ]
+    },
+    "claims": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "enum": [
+          "open",
+          "resolved",
+          "unique_events",
+          "unresolved",
+          "avg_cpu_pct",
+          "valid",
+          "missing",
+          "avg_ram_pct",
+          "observed_delta_gb",
+          "online",
+          "total",
+          "pending",
+          "expired",
+          "approved",
+          "task_succeeded",
+          "verified",
+          "included",
+          "excluded",
+          "incidents",
+          "devices",
+          "coverage_pct",
+          "rejected",
+          "expired_refs",
+          "accessible_refs",
+          "unique_incidents",
+          "verified_total",
+          "discrepancy",
+          "scope_A_total"
+        ]
+      },
+      "additionalProperties": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    }
+  },
+  "required": [
+    "status",
+    "code",
+    "next_step",
+    "citations"
+  ],
+  "oneOf": [
+    {
+      "properties": {
+        "status": {
+          "const": "diagnosed"
+        },
+        "code": {
+          "enum": [
+            "cpu_saturation",
+            "cpu_transient",
+            "cpu_background",
+            "cpu_normal",
+            "memory_pressure",
+            "memory_growth",
+            "memory_cache",
+            "memory_normal",
+            "disk_low_space",
+            "disk_growth",
+            "disk_io_pressure",
+            "disk_normal",
+            "app_unhealthy",
+            "app_recovered",
+            "app_verification_failed"
+          ]
+        },
+        "claims": false,
+        "reason": false
+      },
+      "required": []
+    },
+    {
+      "properties": {
+        "status": {
+          "const": "advisory"
+        },
+        "code": {
+          "enum": [
+            "policy_blocked",
+            "host_offline",
+            "stale_data",
+            "duplicate_ignored"
+          ]
+        },
+        "claims": false,
+        "reason": false
+      },
+      "required": []
+    },
+    {
+      "properties": {
+        "status": {
+          "const": "abstain"
+        },
+        "code": {
+          "enum": [
+            "insufficient_evidence",
+            "conflicting_evidence"
+          ]
+        },
+        "claims": false
+      },
+      "required": [
+        "reason"
+      ]
+    },
+    {
+      "properties": {
+        "status": {
+          "const": "reported"
+        },
+        "code": {
+          "enum": [
+            "report_verified"
+          ]
+        },
+        "reason": false
+      },
+      "required": [
+        "claims"
+      ]
+    }
+  ]
+}
