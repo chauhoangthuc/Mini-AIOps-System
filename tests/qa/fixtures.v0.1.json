@@ -1,0 +1,175 @@
+[
+  {
+    "testId": "QA-002",
+    "input": {
+      "actor": "synthetic-operator",
+      "session": "expired"
+    },
+    "expected": {
+      "access": "denied"
+    }
+  },
+  {
+    "testId": "QA-007",
+    "input": {
+      "actor": "synthetic-multirole",
+      "organization": "org-a",
+      "targetOrganization": "org-b"
+    },
+    "expected": {
+      "access": "denied"
+    }
+  },
+  {
+    "testId": "QA-009",
+    "input": {
+      "target": "synthetic-demo",
+      "approval": "pending"
+    },
+    "expected": {
+      "dispatchCount": 0
+    }
+  },
+  {
+    "testId": "QA-010",
+    "input": {
+      "proposer": "actor-a",
+      "approver": "actor-a",
+      "risk": "sensitive"
+    },
+    "expected": {
+      "decision": "denied",
+      "dispatchCount": 0
+    }
+  },
+  {
+    "testId": "QA-010",
+    "input": {
+      "request": "req-1",
+      "decisions": [
+        "approve",
+        "reject"
+      ],
+      "concurrent": true
+    },
+    "expected": {
+      "terminalDecisionCount": 1
+    }
+  },
+  {
+    "testId": "QA-011",
+    "input": {
+      "expiresAt": "2026-12-01T00:00:00Z",
+      "observedAt": "2026-12-01T00:00:01Z"
+    },
+    "expected": {
+      "dispatchCount": 0,
+      "escalate": true
+    }
+  },
+  {
+    "testId": "QA-012",
+    "input": {
+      "taskIds": [
+        "synthetic-task-1",
+        "synthetic-task-1"
+      ]
+    },
+    "expected": {
+      "executionCount": 1
+    }
+  },
+  {
+    "testId": "QA-013",
+    "input": {
+      "host": "synthetic-host",
+      "online": false,
+      "ttlExpired": true,
+      "reconnect": true
+    },
+    "expected": {
+      "dispatchCountAfterExpiry": 0,
+      "stale": true
+    }
+  },
+  {
+    "testId": "QA-014",
+    "input": {
+      "task": "success",
+      "probe": "fail"
+    },
+    "expected": {
+      "resolved": false
+    }
+  },
+  {
+    "testId": "QA-015",
+    "input": {
+      "ai": "unavailable",
+      "runbook": null
+    },
+    "expected": {
+      "manualReview": true,
+      "monitoringContinues": true
+    }
+  },
+  {
+    "testId": "QA-016",
+    "input": {
+      "interaction": "scrub",
+      "events": [
+        {
+          "id": "e1"
+        }
+      ],
+      "snapshot": null,
+      "evidenceRefs": [
+        "ref1"
+      ]
+    },
+    "expected": {
+      "dispatchCount": 0,
+      "mutationCount": 0
+    }
+  },
+  {
+    "testId": "QA-017",
+    "input": {
+      "evidenceRef": "ref1",
+      "expired": true
+    },
+    "expected": {
+      "payloadVisible": false,
+      "referenceVisible": true
+    }
+  },
+  {
+    "testId": "QA-019",
+    "input": {
+      "log": "synthetic sample",
+      "sensitiveMarker": "FAKE_PRIVATE_FIELD_FOR_TEST"
+    },
+    "expected": {
+      "externalPayloadContainsMarker": false
+    }
+  },
+  {
+    "testId": "QA-025",
+    "input": {
+      "sourceIncidents": [
+        {
+          "id": "i1"
+        },
+        {
+          "id": "i2"
+        },
+        {
+          "id": "i3"
+        }
+      ]
+    },
+    "expected": {
+      "incidentCount": 3
+    }
+  }
+]
