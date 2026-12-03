@@ -9,7 +9,8 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "start": "node dist/src/server.js",
-    "test": "npm run build && node --test dist/test/*.test.js"
+    "test": "npm run build && node --test dist/test/*.test.js",
+    "test:integration": "npm run build && node --test dist/test/*.integration.js"
   },
   "dependencies": {
     "pg": "8.13.1"
@@ -18,5 +19,6 @@
     "@types/node": "22.10.2",
     "@types/pg": "8.11.10",
     "typescript": "5.7.3"
-  }
+  },
+  "packageManager": "npm@11.19.1"
 }
