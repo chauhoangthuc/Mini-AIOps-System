@@ -39,3 +39,18 @@ or QA sign-off is claimed. Delivery #8 must provide first authorized Windows hos
 Python/runtime permission and the demo health specification. Platform #4 must
 provide the reviewed agent contract. QA #7 reviews the fixtures and lab evidence.
 Run one host before expanding to three. No control actions in this foundation.
+
+## END-04 offline acceptance
+
+See [the L02 handoff](docs/L02-offline.md) for clean environment commands,
+Python compatibility evidence and the remaining approvals. Run
+`python validate_fixtures.py` from this directory with the test lock installed.
+The fixture adapter uses a caller-owned ID for each logical event. Keep the
+serialized bytes returned by `immutable_body` for a simulated retry.
+
+The original `collect`, `probe_demo` and `classify` entry points remain
+available. Timestamps require an aware clock. The fixture adapter also exposes
+independent connectivity, sample freshness and probe health. Its elapsed
+windows compare injected UTC observation times and an explicit synthetic
+session start. There is no scheduler. If a pilot later schedules collection,
+use a monotonic clock for elapsed scheduling and retain UTC for event times.

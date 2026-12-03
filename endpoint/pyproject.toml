@@ -9,4 +9,4 @@ requires-python = ">=3.11"
 dependencies = ["psutil>=5.9,<8"]
 
 [tool.setuptools]
-py-modules = ["guardian_endpoint"]
+py-modules = ["guardian_endpoint", "fixture_adapter"]
