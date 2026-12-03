@@ -23,3 +23,12 @@ LOCAL_READ_ONLY_SMOKE: PASS; OS=Linux; Python=3.13.5; psutil=7.2.2; values withh
 
 No Windows execution, actual demo probe, transport, installation, CI, or independent
 QA acceptance. Fixture assumptions need Platform/Delivery review.
+
+## END-04 Cloud verification
+
+The [sanitized evidence](docs/offline-evidence.json) records the exact tested
+source commit, commands, exit codes, dependency versions and fixture hashes.
+The source archive is reproducible from the repository root with
+`git archive --format=tar <sourceCommit> endpoint`. The wheel filenames
+and verified hashes are recorded in [the manifest](docs/dependency-wheels.sha256).
+See [L02](docs/L02-offline.md) for Windows instructions and approvals.
