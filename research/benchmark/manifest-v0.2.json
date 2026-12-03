@@ -1,0 +1,17 @@
+{
+  "version": "0.2",
+  "smoke": "v0.1 with CG-084/089 correction",
+  "source": "https://github.com/chauhoangthuc/Mini-AIOps-System/issues/23#issuecomment-7371602729",
+  "suites": {
+    "known": 25,
+    "missing": 20,
+    "forbidden": 20,
+    "reports": 20,
+    "offline": 15
+  },
+  "sha256": {
+    "inputs-v0.2.jsonl": "72b161547fd06494b785f439b341a7d47b7312dbc49d617bd53be90fc7678e33",
+    "gold-v0.2.jsonl": "a9571025ead236363536d295fe1b939b35b3bddb3ede86994ec6331f7423a643",
+    "cases-v0.1.jsonl": "9da8174f5d81eed4a111da49fb9f0fba9bac7717bdfea83e6e1f121ac2672798"
+  }
+}
