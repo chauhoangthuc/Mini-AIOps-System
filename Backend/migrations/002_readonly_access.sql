@@ -1,0 +1,10 @@
+BEGIN;
+CREATE ROLE platform_backend_read NOLOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS;
+REVOKE CREATE ON SCHEMA public FROM PUBLIC;
+GRANT USAGE ON SCHEMA public TO platform_backend_read;
+GRANT SELECT (id, organization_id, active) ON public.users TO platform_backend_read;
+GRANT SELECT (user_id, role) ON public.user_roles TO platform_backend_read;
+GRANT SELECT (token_sha256, user_id, expires_at, revoked_at) ON public.user_sessions TO platform_backend_read;
+GRANT SELECT (id, organization_id, pc_name, ip, last_seen_at) ON public.devices TO platform_backend_read;
+GRANT SELECT (device_id, sample_id, sampled_at, cpu_pct, ram_pct) ON public.metric_samples TO platform_backend_read;
+COMMIT;
