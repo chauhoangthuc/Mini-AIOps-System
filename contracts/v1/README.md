@@ -1,5 +1,5 @@
 # Contract v1 — review candidate
-Version 1.0.0-draft.2; WPF baseline 44a8c259, #4/#14/#15. Source: ChatOps/README.md, Model/Contracts.cs, Services/GuardianApi.cs and ViewModel/PageViewModel.cs.
+Version 1.0.0-draft.3. The [Phase 01 compatibility matrix and decision register](phase-01-review.md) covers Backend, WPF, Endpoint and Research. Against the foundation, select the origin-root server for GET /health. All other operations retain the /api/v1 base.
 - API base /api/v1/; HTTPS for LAN; loopback HTTP development only. User bearer and agent bearer are distinct credential classes. No production secrets in fixtures. Server enforces authorization on every request; allowedActions is UX guidance only.
 - JSON camelCase, arrays never null, unknown measurements null; timestamps ISO 8601 with offset, persisted UTC. Weekly query date Monday in Asia/Ho_Chi_Minh; response dates include offset. Pagination proposal fixed 25 and stable sort; empty filter means all.
 - Existing WPF severity/workflow labels preserved as wire projection; canonical internal domain states to be reviewed. Error JSON {code,message,traceId}, no raw stack traces. 401 invalid session; 403 permission; 409 state/idempotency conflict; 410 expired; 404 absent or not visible. Revoke own session is additive.
@@ -81,7 +81,7 @@ validation keyword. `npm test` prints the result for each case ID.
 expectations and their schema examples. Runtime, WPF, server, and transport
 acceptance are **NOT RUN**.
 
-## Local validation results
+## Prior draft.2 validation results
 
 | Command | Exit | Result |
 | --- | --- | --- |

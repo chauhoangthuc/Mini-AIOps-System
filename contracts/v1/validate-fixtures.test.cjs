@@ -8,6 +8,18 @@ const api = require('./openapi.json');
 const fixtures = require('./fixtures.json');
 const cases = require('./schema-cases.json');
 
+test('only the public health probe declares a root server', () => {
+  assert.deepEqual(api.servers.map(server => server.url), ['/api/v1']);
+  const probe = api.paths['/health'].get;
+  assert.deepEqual(probe.servers.map(server => server.url), ['/api/v1', '/']);
+  assert.deepEqual(probe.security, []);
+  for (const [path, operations] of Object.entries(api.paths)) {
+    if (path === '/health') continue;
+    assert.equal(operations.servers, undefined, path);
+    for (const operation of Object.values(operations)) assert.equal(operation.servers, undefined, path);
+  }
+});
+
 test('fixture/schema traceability and validation', async t => {
   const operations = new Map(Object.entries(api.paths).flatMap(([path, methods]) =>
     Object.entries(methods).map(([method, operation]) =>

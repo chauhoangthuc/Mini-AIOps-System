@@ -119,6 +119,16 @@
     }
   },
   "positive": {
+    "P10-foundation-health-unavailable": {
+      "operationId": "health",
+      "status": 503,
+      "schema": "Error",
+      "payload": {
+        "code": "UNAVAILABLE",
+        "message": "Database unavailable",
+        "traceId": "00000000-0000-4000-8000-000000000001"
+      }
+    },
     "P01-expired-evidence-null": {
       "operationId": "getIncident",
       "status": 200,

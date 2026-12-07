@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "ChatOps Guardian API",
-    "version": "1.0.0-draft.2",
+    "version": "1.0.0-draft.3",
     "description": "Review proposal, based on WPF 44a8c259 and Q07/Q13/RFC #15. JSON camelCase; UTC/ISO 8601 timestamps with offset; null missing measurements, [] empty collections. User and agent tokens separate; HTTPS LAN; no execution API."
   },
   "servers": [
@@ -14,7 +14,17 @@
     "/health": {
       "get": {
         "operationId": "health",
-        "description": "",
+        "description": "Backend foundation serves GET /health on loopback. The previously proposed versioned path remains under review.",
+        "servers": [
+          {
+            "url": "/api/v1",
+            "description": "Prior contract candidate only. Backend PR #22 does not serve /api/v1/health."
+          },
+          {
+            "url": "/",
+            "description": "Backend foundation probe, relative to the deployment origin."
+          }
+        ],
         "security": [],
         "responses": {
           "200": {
