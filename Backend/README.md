@@ -17,7 +17,8 @@ npm --prefix Backend run build
 npm --prefix Backend test
 ```
 
-Integration requires a local Docker daemon on `/var/run/docker.sock` and the
+Integration requires a local Linux Docker engine on `/var/run/docker.sock`
+or the Docker Desktop Linux engine pipe on Windows, and the
 provisional Cloud PostgreSQL 17.12 test image. Pull by digest, then explicitly
 authorize a disposable container for this run.
 
@@ -57,10 +58,12 @@ level. This setup does not provide PostgreSQL row-level security.
 
 ## Draft contract and scope
 
-The reference is #16 at `75628d073f8bd86e82314764d36a55f9b1762438`
-(OpenAPI draft.1). This slice serves health at `/health`. The draft locates it
-at `/api/v1/health` and leaves the 503 response body unspecified. The service
-returns a sanitized error envelope on 503.
+This slice serves health at `/health`. Contract PR #16 draft.2 at
+`1c8a55272d5c38260b40b5d11112cdd470cda171` already defines the 503 error
+envelope, but its default base yields `/api/v1/health`. The draft.3 candidate
+documents the origin-root server for the existing probe. Use `/api/v1` for
+device reads. Search matches PC names and IP text case-insensitively, including
+hexadecimal letters in IPv6 addresses.
 
 Pagination uses stable device ID order with 25 items per page. The slice
 requires canonical decimal pages from 1 through 100000, caps `q` at 200

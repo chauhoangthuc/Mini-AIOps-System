@@ -48,7 +48,7 @@ before(async () => {
     INSERT INTO organizations VALUES ('a'), ('b');
     INSERT INTO devices (id, organization_id, pc_name, ip, last_seen_at)
       SELECT 'a-' || lpad(i::text, 2, '0'), 'a', 'Shared PC ' || i,
-             ('192.0.2.' || i)::inet,
+             CASE WHEN i = 26 THEN '2001:db8::1a'::inet ELSE ('192.0.2.' || i)::inet END,
              CASE WHEN i = 1 THEN now() + interval '1 hour'
                   WHEN i = 2 THEN now() - interval '1 hour' END
       FROM generate_series(1,26) AS i ORDER BY i DESC;
@@ -211,6 +211,8 @@ test('name filter ignores case, IP filter matches, and stale or missing heartbea
   assert.equal(name.body.items[0].deviceId, 'a-26');
   const ip = await list('?q=192.0.2.2&online=false');
   assert.equal(ip.body.items[0].deviceId, 'a-02');
+  const ipv6 = await list('?q=DB8%3A%3A1A');
+  assert.deepEqual(ipv6.body.items.map((item: { deviceId: string }) => item.deviceId), ['a-26']);
   const online = await list('?online=true');
   assert.deepEqual(online.body.items.map((item: { deviceId: string }) => item.deviceId), ['a-01']);
   assert.equal((await list('?q=Shared+PC+3')).body.items[0].online, false);

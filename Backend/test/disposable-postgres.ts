@@ -6,10 +6,13 @@ import pg from 'pg';
 
 const image = 'docker.io/library/postgres:17.12@sha256:97fb53376be3e4fb1a8a61421daa69dcc3bf2fa39bda3259f5245f9a455af1a9';
 const dataPath = '/var/lib/postgresql/data';
+const localDocker = process.platform === 'win32'
+  ? 'npipe:////./pipe/dockerDesktopLinuxEngine'
+  : 'unix:///var/run/docker.sock';
 
 function docker(args: string[], env = {}) {
   try {
-    return execFileSync('docker', ['--host=unix:///var/run/docker.sock', ...args], {
+    return execFileSync('docker', [`--host=${localDocker}`, ...args], {
       encoding: 'utf8',
       env: { ...process.env, ...env },
       stdio: ['ignore', 'pipe', 'pipe'],
