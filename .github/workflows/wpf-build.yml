@@ -6,10 +6,12 @@ on:
     paths:
       - "ChatOps/**"
       - ".github/workflows/wpf-build.yml"
+      - "global.json"
   pull_request:
     paths:
       - "ChatOps/**"
       - ".github/workflows/wpf-build.yml"
+      - "global.json"
   workflow_dispatch:
 
 permissions:
@@ -24,7 +26,16 @@ jobs:
       - name: Set up .NET 10 SDK
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '10.0.x'
+          global-json-file: global.json
+      - name: Verify selected SDK
+        shell: pwsh
+        run: |
+          $expected = (Get-Content -Raw global.json | ConvertFrom-Json).sdk.version
+          $selected = dotnet --version
+          if ($LASTEXITCODE -ne 0 -or $selected -cne $expected) {
+            throw "Expected SDK $expected, selected $selected"
+          }
+          Write-Host "Selected SDK $selected"
       - name: Show environment
         run: dotnet --info
       - name: Restore WPF
