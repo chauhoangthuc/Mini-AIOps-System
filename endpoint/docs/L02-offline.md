@@ -57,7 +57,7 @@ probe time budget and the approved demo specification.
 
 The schemas in `fixtures/agent-contract.json` are the four relevant
 unmodified components from `contracts/v1/openapi.json` at Platform
-`1c8a55272d5c38260b40b5d11112cdd470cda171`. The four components match draft.1 and draft.2 exactly. The excerpt records the source
+`381570ca529cc246560fbf82cdc2bf383da99820`. The four components are identical across draft.1, draft.2 and draft.3. The excerpt records the source
 file SHA-256. The OAS 3.0 validator checks these components, including
 nullable metrics and date-time. The synthetic policy uses 15 s heartbeat,
 30 s sample, a 45 s heartbeat window, a 90 s sample window, a 30 s probe
