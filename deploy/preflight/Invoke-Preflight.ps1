@@ -27,6 +27,13 @@ function Test-Keys($Object, [string[]]$Allowed, [string[]]$Required) {
     return $true
 }
 
+function Test-NonnegativeNumber($Value) {
+    if ($Value -is [int] -or $Value -is [long] -or $Value -is [decimal] -or $Value -is [bigint]) {
+        return $Value -ge 0
+    }
+    return $Value -is [double] -and [double]::IsFinite($Value) -and $Value -ge 0
+}
+
 function Test-Version([string]$Value) { return $Value -match '^\d+\.\d+\.\d+$' }
 function New-Record([string]$Id, [string]$Status, [string]$Reason, $Expected, $Actual) {
     return [ordered]@{
@@ -82,12 +89,12 @@ $manifestKeys = @('schema_version', 'wpf_mode', 'rid', 'os_edition', 'min_os_bui
 $validFixture = Test-Keys $fixture $fixtureKeys @('schema_version', 'logical_host_id', 'os_edition', 'os_build', 'architecture', 'ram_gib', 'free_disk_gib', 'dotnet_sdks', 'desktop_runtimes', 'python_version', 'artifact_sha')
 $validManifest = Test-Keys $manifest $manifestKeys @('schema_version', 'wpf_mode', 'rid', 'os_edition', 'min_os_build', 'architecture', 'min_ram_gib', 'min_free_disk_gib', 'dotnet_sdk', 'desktop_runtime', 'python_version', 'artifact_sha')
 if ($validFixture) {
-    $validFixture = $fixture.schema_version -ceq 1 -and $fixture.logical_host_id -ceq $LogicalHostId -and
+    $validFixture = (Test-NonnegativeNumber $fixture.schema_version) -and $fixture.schema_version -eq 1 -and $fixture.logical_host_id -ceq $LogicalHostId -and
         $fixture.os_edition -cin @('Windows 11 Pro', 'Windows 11 Enterprise') -and
         $fixture.architecture -cin @('x64', 'arm64') -and
-        $fixture.os_build -is [ValueType] -and $fixture.os_build -ge 0 -and $fixture.os_build % 1 -eq 0 -and
-        $fixture.ram_gib -is [ValueType] -and $fixture.ram_gib -ge 0 -and
-        $fixture.free_disk_gib -is [ValueType] -and $fixture.free_disk_gib -ge 0 -and
+        (Test-NonnegativeNumber $fixture.os_build) -and $fixture.os_build % 1 -eq 0 -and
+        (Test-NonnegativeNumber $fixture.ram_gib) -and
+        (Test-NonnegativeNumber $fixture.free_disk_gib) -and
         $fixture.dotnet_sdks -is [array] -and $fixture.desktop_runtimes -is [array] -and
         @($fixture.dotnet_sdks | Where-Object { -not (Test-Version $_) }).Count -eq 0 -and
         @($fixture.desktop_runtimes | Where-Object { -not (Test-Version $_) }).Count -eq 0 -and
@@ -95,11 +102,11 @@ if ($validFixture) {
         ($null -eq $fixture.artifact_sha -or $fixture.artifact_sha -match '^[a-f0-9]{64}$')
 }
 if ($validManifest) {
-    $validManifest = $manifest.schema_version -ceq 1 -and $manifest.wpf_mode -cin @('framework-dependent', 'self-contained') -and
+    $validManifest = (Test-NonnegativeNumber $manifest.schema_version) -and $manifest.schema_version -eq 1 -and $manifest.wpf_mode -cin @('framework-dependent', 'self-contained') -and
         $manifest.rid -cin @('win-x64', 'win-arm64') -and $manifest.os_edition -cin @('Windows 11 Pro', 'Windows 11 Enterprise') -and
-        $manifest.architecture -cin @('x64', 'arm64') -and $manifest.min_os_build -is [ValueType] -and $manifest.min_os_build -ge 0 -and $manifest.min_os_build % 1 -eq 0 -and
-        $manifest.min_ram_gib -is [ValueType] -and $manifest.min_ram_gib -ge 0 -and
-        $manifest.min_free_disk_gib -is [ValueType] -and $manifest.min_free_disk_gib -ge 0 -and
+        $manifest.architecture -cin @('x64', 'arm64') -and (Test-NonnegativeNumber $manifest.min_os_build) -and $manifest.min_os_build % 1 -eq 0 -and
+        (Test-NonnegativeNumber $manifest.min_ram_gib) -and
+        (Test-NonnegativeNumber $manifest.min_free_disk_gib) -and
         (Test-Version $manifest.dotnet_sdk) -and (Test-Version $manifest.desktop_runtime) -and
         (Test-Version $manifest.python_version) -and $manifest.artifact_sha -match '^[a-f0-9]{64}$' -and
         (($manifest.rid -ceq 'win-x64' -and $manifest.architecture -ceq 'x64') -or

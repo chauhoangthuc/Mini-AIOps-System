@@ -1,9 +1,11 @@
-$script = Join-Path $PSScriptRoot '../Invoke-Preflight.ps1'
-$fixtures = Join-Path $PSScriptRoot '../fixtures'
+BeforeAll {
+    $preflightScript = Join-Path $PSScriptRoot '../Invoke-Preflight.ps1'
+    $fixtures = Join-Path $PSScriptRoot '../fixtures'
 
-function Invoke-Fixture([string]$Name, [string]$Manifest = 'manifest.json') {
-    $raw = & $script -FixturePath (Join-Path $fixtures "$Name.json") -ManifestPath (Join-Path $fixtures $Manifest)
-    return ,($raw | ConvertFrom-Json -AsHashtable)
+    function Invoke-Fixture([string]$Name, [string]$Manifest = 'manifest.json') {
+        $raw = & $preflightScript -FixturePath (Join-Path $fixtures "$Name.json") -ManifestPath (Join-Path $fixtures $Manifest)
+        $raw | ConvertFrom-Json -AsHashtable
+    }
 }
 
 Describe 'Offline preflight evidence' {
@@ -44,7 +46,19 @@ Describe 'Offline preflight evidence' {
     It 'accepts a self-contained WPF bundle without Desktop Runtime' {
         (Invoke-Fixture 'self-contained' 'self-contained-manifest.json' | Where-Object check_id -eq 'PF-03').status | Should -Be 'PASS'
     }
+    It 'blocks a boolean resource value in the <name>' -ForEach @(
+        @{ name = 'fixture'; file = 'valid.json'; field = 'ram_gib' }
+        @{ name = 'manifest'; file = 'manifest.json'; field = 'min_free_disk_gib' }
+    ) {
+        $inputData = Get-Content -Raw (Join-Path $fixtures $file) | ConvertFrom-Json -AsHashtable
+        $inputData[$field] = $true
+        $invalid = Join-Path $TestDrive $file
+        $inputData | ConvertTo-Json | Set-Content $invalid
+        $params = if ($name -eq 'fixture') { @{ FixturePath = $invalid } } else { @{ ManifestPath = $invalid } }
+        $records = & $preflightScript @params | ConvertFrom-Json
+        ($records | Where-Object check_id -eq 'PF-02').status | Should -Be 'BLOCKED'
+    }
     It 'does not enter local mode without explicit scope confirmation' {
-        { & $script -Mode Local } | Should -Throw '*LOCAL_SCOPE_NOT_AUTHORIZED*'
+        { & $preflightScript -Mode Local } | Should -Throw '*LOCAL_SCOPE_NOT_AUTHORIZED*'
     }
 }
