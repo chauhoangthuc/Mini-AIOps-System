@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "wpf_mode": "self-contained",
+  "rid": "win-x64",
+  "os_edition": "Windows 11 Pro",
+  "min_os_build": 22631,
+  "architecture": "x64",
+  "min_ram_gib": 8,
+  "min_free_disk_gib": 30,
+  "dotnet_sdk": "10.0.100",
+  "desktop_runtime": "10.0.0",
+  "python_version": "3.13.0",
+  "artifact_sha": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+}
