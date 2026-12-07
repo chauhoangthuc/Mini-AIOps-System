@@ -1,0 +1,2 @@
+# The acceptance manifest hashes the bytes of the checked-out datasets.
+*.jsonl text eol=lf

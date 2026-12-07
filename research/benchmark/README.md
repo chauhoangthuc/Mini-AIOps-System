@@ -14,6 +14,8 @@ Learning draft: per-device median/MAD over approved healthy windows with sample 
 Draft PR #19 starts at `b10559d653b040c751f48130d4a23f223391569d`.
 The [Research acceptance specification](https://github.com/chauhoangthuc/Mini-AIOps-System/issues/23#issuecomment-7371602729)
 supplies AC-001 through AC-100. The manifest pins the input, gold and corrected smoke bytes.
+Git checks out the JSONL datasets with LF endings on all platforms so the same
+raw bytes are verified even when a workstation uses `core.autocrlf=true`.
 
 | Suite | Denominator |
 | --- | ---: |
