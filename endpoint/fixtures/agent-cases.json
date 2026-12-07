@@ -1,0 +1,43 @@
+[
+  {
+    "schema": "Heartbeat",
+    "payload": {
+      "heartbeatId": "heartbeat-001",
+      "observedAt": "2026-12-03T07:00:00Z"
+    }
+  },
+  {
+    "schema": "Telemetry",
+    "payload": {
+      "sampleId": "sample-001",
+      "sampledAt": "2026-12-03T07:00:00Z",
+      "metrics": {
+        "cpuPct": 0,
+        "ramPct": 100,
+        "diskPct": null
+      },
+      "appHealth": "healthy"
+    }
+  },
+  {
+    "schema": "Telemetry",
+    "payload": {
+      "sampleId": "sample-002",
+      "sampledAt": "2026-12-03T07:00:00Z",
+      "metrics": {
+        "cpuPct": null,
+        "ramPct": null,
+        "diskPct": null
+      },
+      "appHealth": "unknown"
+    }
+  },
+  {
+    "schema": "AgentAck",
+    "payload": {
+      "accepted": true,
+      "duplicate": false,
+      "receivedAt": "2026-12-03T07:00:00Z"
+    }
+  }
+]

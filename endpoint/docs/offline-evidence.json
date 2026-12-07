@@ -1,0 +1,146 @@
+{
+  "sourceCommit": "cb14c73fe1188898a613752f926f5aff925af0f1",
+  "recordedAt": "2026-12-03T12:54:02.019044+00:00",
+  "environment": "Cloud Linux x86_64 / CPython 3.12.14 / clean venv",
+  "dependencies": {
+    "attrs": "26.1.0",
+    "chatops-guardian-endpoint": "0.1.0",
+    "jsonschema": "4.26.0",
+    "jsonschema-specifications": "2025.9.1",
+    "openapi-schema-validator": "0.6.3",
+    "pip": "25.0.1",
+    "psutil": "7.2.2",
+    "referencing": "0.37.0",
+    "rfc3339-validator": "0.1.4",
+    "rpds-py": "2026.9.1",
+    "setuptools": "80.9.0",
+    "six": "1.17.0",
+    "typing_extensions": "4.16.0",
+    "wheel": "0.45.1"
+  },
+  "runs": [
+    {
+      "acceptance": "E02-06",
+      "command": "python -m venv <venv>",
+      "expected": "exit 0",
+      "actual": "command completed",
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    {
+      "acceptance": "E02-06",
+      "command": "python -VV",
+      "expected": "exit 0",
+      "actual": "command completed",
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    {
+      "acceptance": "E02-06",
+      "command": "python -m pip --version",
+      "expected": "exit 0",
+      "actual": "command completed",
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    {
+      "acceptance": "E02-06",
+      "command": "python -m pip install --no-index --find-links <linux-wheelhouse> --only-binary=:all: --require-hashes -r requirements-build.lock",
+      "expected": "exit 0",
+      "actual": "command completed",
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    {
+      "acceptance": "E02-06",
+      "command": "python -m pip install --no-index --find-links <linux-wheelhouse> --only-binary=:all: --require-hashes -r requirements-runtime.lock",
+      "expected": "exit 0",
+      "actual": "command completed",
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    {
+      "acceptance": "E02-06",
+      "command": "python -m pip install --no-index --find-links <linux-wheelhouse> --only-binary=:all: --require-hashes -r requirements-test.lock",
+      "expected": "exit 0",
+      "actual": "command completed",
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    {
+      "acceptance": "E02-06",
+      "command": "python -m pip install --no-build-isolation --no-deps -e .",
+      "expected": "exit 0",
+      "actual": "command completed",
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    {
+      "acceptance": "E02-01..05",
+      "command": "python -m unittest discover -s tests -p test_fixtures.py -v",
+      "expected": "exit 0",
+      "actual": "13 tests passed",
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    {
+      "acceptance": "E02-08",
+      "command": "python -m unittest discover -s tests -v",
+      "expected": "exit 0",
+      "actual": "21 tests passed",
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    {
+      "acceptance": "E02-06",
+      "command": "python -m pip check",
+      "expected": "exit 0",
+      "actual": "no broken requirements",
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    {
+      "acceptance": "E02-02",
+      "command": "python -m compileall -q guardian_endpoint.py fixture_adapter.py validate_fixtures.py tests",
+      "expected": "exit 0",
+      "actual": "4 synthetic payloads validated",
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    {
+      "acceptance": "E02-02",
+      "command": "python validate_fixtures.py",
+      "expected": "exit 0",
+      "actual": "4 synthetic payloads validated",
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    {
+      "acceptance": "E02-06",
+      "command": "python -m pip list --format=freeze",
+      "expected": "exit 0",
+      "actual": "command completed",
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    {
+      "acceptance": "E02-06",
+      "command": "python -m pip download --no-index --find-links <windows-wheelhouse> --only-binary=:all: --require-hashes --platform win_amd64 --python-version 3.13 --implementation cp --abi cp313 -r requirements-build.lock -r requirements-runtime.lock -r requirements-test.lock -d <verified-wheelhouse>",
+      "expected": "12 locked compatible wheels",
+      "actual": "12 wheels selected and hash verified on Linux",
+      "exitCode": 0,
+      "status": "PASS"
+    }
+  ],
+  "artifacts": {
+    "fixtures/agent-contract.json": "4b473b5fe3a6cb487ee07a938598f05bc6f33131cafb2c2e9bea82a8d5add202",
+    "fixtures/agent-cases.json": "1371441ad07fbda51e7c008bb3b4a19501c874a62b40721e36ef8290dc42ccfc",
+    "docs/dependency-wheels.sha256": "6a263bf0da9d9c7b85cd11d50d91e95b09696b15b2d395e90350385a928d726a",
+    "endpoint-source.tar": "cb384ddccbd733b36f29ca407916ae88af0dabfe0c53692fa3b57a154e21d69b"
+  },
+  "contract": "75628d073f8bd86e82314764d36a55f9b1762438",
+  "blocked": {
+    "E02-07": "Windows runner approval pending",
+    "E02-09": "WIN-01 authorization and Platform/QA transport approvals pending"
+  }
+}
