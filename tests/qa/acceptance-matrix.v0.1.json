@@ -1,0 +1,447 @@
+{
+  "version": "0.1.0",
+  "baseline": "44a8c259ce7c23c137d2aad704aaf8e74877a1e3",
+  "ciHead": "9a0b67392a71e7387569a6136cd30b99e669b2de",
+  "checkpoint": "2026-12-04 17:00 ICT",
+  "note": "PASS on build/static/fixture checks is not runtime or security sign-off. Fixture labels are conceptual QA inputs, not approved API schema. No actual backend/endpoint/AI executed.",
+  "tests": [
+    {
+      "id": "QA-001",
+      "requirements": [
+        "Q01",
+        "Q02"
+      ],
+      "scenario": "One LAN server, three Windows hosts",
+      "expected": "Server/DB on LAN; 3 registered hosts report independently",
+      "status": "Blocked",
+      "actualEvidence": "No pilot",
+      "owner": "Delivery #8"
+    },
+    {
+      "id": "QA-002",
+      "requirements": [
+        "Q03"
+      ],
+      "scenario": "Valid and invalid authentication; expired session",
+      "expected": "Valid session issued, invalid denied, expired session cannot read/write",
+      "status": "Blocked",
+      "actualEvidence": "No backend/runtime",
+      "owner": "Platform #4/WPF #11"
+    },
+    {
+      "id": "QA-003",
+      "requirements": [
+        "Q03",
+        "Q05"
+      ],
+      "scenario": "System Admin role",
+      "expected": "Only approved admin matrix permissions granted; other org inaccessible",
+      "status": "Blocked",
+      "actualEvidence": "Role matrix pending",
+      "owner": "Platform #4"
+    },
+    {
+      "id": "QA-004",
+      "requirements": [
+        "Q03",
+        "Q04"
+      ],
+      "scenario": "IT Lead role",
+      "expected": "Authorized decisions only; sensitive self-approval denied",
+      "status": "Blocked",
+      "actualEvidence": "Role/risk matrix pending",
+      "owner": "Platform #4"
+    },
+    {
+      "id": "QA-005",
+      "requirements": [
+        "Q03",
+        "Q05"
+      ],
+      "scenario": "IT Operator role",
+      "expected": "Reads all devices in own org; only approved actions granted",
+      "status": "Blocked",
+      "actualEvidence": "Role matrix pending",
+      "owner": "Platform #4"
+    },
+    {
+      "id": "QA-006",
+      "requirements": [
+        "Q03",
+        "Q21"
+      ],
+      "scenario": "Auditor role",
+      "expected": "Audit/replay reads scoped; mutation denied",
+      "status": "Blocked",
+      "actualEvidence": "Role matrix pending",
+      "owner": "Platform #4"
+    },
+    {
+      "id": "QA-007",
+      "requirements": [
+        "Q03",
+        "Q04",
+        "Q05"
+      ],
+      "scenario": "Multi-role session and scope",
+      "expected": "Approved combined permissions; separation of duties applies to actor identity; cross-org denied",
+      "status": "Blocked",
+      "actualEvidence": "Role/risk matrix pending",
+      "owner": "Platform #4"
+    },
+    {
+      "id": "QA-008",
+      "requirements": [
+        "Q06"
+      ],
+      "scenario": "CPU/RAM/Disk and app health",
+      "expected": "All 4 signals preserved and detection matches approved thresholds",
+      "status": "Blocked",
+      "actualEvidence": "No telemetry interface",
+      "owner": "Endpoint #5"
+    },
+    {
+      "id": "QA-009",
+      "requirements": [
+        "Q07",
+        "Q08"
+      ],
+      "scenario": "Allowed demo action and manual approval",
+      "expected": "Only allowlisted demo restart after authorized decision; read/status/log allowed; other actions denied",
+      "status": "Blocked",
+      "actualEvidence": "No policy/endpoint interface",
+      "owner": "Platform #4/Endpoint #5"
+    },
+    {
+      "id": "QA-010",
+      "requirements": [
+        "Q04",
+        "Q08"
+      ],
+      "scenario": "Sensitive self-approval; simultaneous approval/reject",
+      "expected": "Sensitive proposer cannot approve own request; exactly one terminal decision persisted",
+      "status": "Blocked",
+      "actualEvidence": "Risk and atomic decision contract pending",
+      "owner": "Platform #4"
+    },
+    {
+      "id": "QA-011",
+      "requirements": [
+        "Q09",
+        "Q10"
+      ],
+      "scenario": "Expired approval/TTL boundary",
+      "expected": "At/after expiry no execution, escalate; no late reconnect execution",
+      "status": "Blocked",
+      "actualEvidence": "TTL semantics pending",
+      "owner": "Platform #4/Endpoint #5"
+    },
+    {
+      "id": "QA-012",
+      "requirements": [
+        "Q10"
+      ],
+      "scenario": "Duplicate request and task delivery",
+      "expected": "Same key/task ID causes no duplicate decision or service action",
+      "status": "Blocked",
+      "actualEvidence": "Idempotency contract pending",
+      "owner": "Platform #4/Endpoint #5"
+    },
+    {
+      "id": "QA-013",
+      "requirements": [
+        "Q06",
+        "Q10"
+      ],
+      "scenario": "Offline, stale metrics, reconnect",
+      "expected": "Stale shown; bounded retries within TTL (max 3 per Q10; exact counting pending); reconnect does not replay expired task",
+      "status": "Blocked",
+      "actualEvidence": "No endpoint runtime",
+      "owner": "Endpoint #5"
+    },
+    {
+      "id": "QA-014",
+      "requirements": [
+        "Q11"
+      ],
+      "scenario": "Task succeeds but probe fails",
+      "expected": "Incident not resolved; independent probe pass required",
+      "status": "Blocked",
+      "actualEvidence": "No workflow/probe implementation",
+      "owner": "Platform #4/Endpoint #5"
+    },
+    {
+      "id": "QA-015",
+      "requirements": [
+        "Q12"
+      ],
+      "scenario": "AI unavailable or missing runbook",
+      "expected": "Manual review and monitoring continue; no fabricated result or action",
+      "status": "Blocked",
+      "actualEvidence": "No AI interface",
+      "owner": "Research #6"
+    },
+    {
+      "id": "QA-016",
+      "requirements": [
+        "Q13"
+      ],
+      "scenario": "Replay B events/snapshot/evidence refs; scrub",
+      "expected": "Historical reads only, no dispatch or mutation, chronological events",
+      "status": "Blocked",
+      "actualEvidence": "No replay backend",
+      "owner": "Platform #4"
+    },
+    {
+      "id": "QA-017",
+      "requirements": [
+        "Q13",
+        "Q14"
+      ],
+      "scenario": "Missing or expired evidence/snapshot",
+      "expected": "Visible missing/expired marker; references intact, no payload disclosed",
+      "status": "Blocked",
+      "actualEvidence": "Evidence retention pending",
+      "owner": "Platform #4"
+    },
+    {
+      "id": "QA-018",
+      "requirements": [
+        "Q14"
+      ],
+      "scenario": "Metrics/audit retention",
+      "expected": "Metrics 30d, audit 90d; payload policy separate",
+      "status": "Blocked",
+      "actualEvidence": "No DB/retention job",
+      "owner": "Platform #4"
+    },
+    {
+      "id": "QA-019",
+      "requirements": [
+        "Q15",
+        "Q19"
+      ],
+      "scenario": "Synthetic sensitive fields in logs/evidence",
+      "expected": "Only sanitized payload reaches external AI; no secret in logs",
+      "status": "Blocked",
+      "actualEvidence": "No redaction pipeline",
+      "owner": "Research #6/Platform #4"
+    },
+    {
+      "id": "QA-020",
+      "requirements": [
+        "Q16",
+        "Q17"
+      ],
+      "scenario": "Baseline and daily forecast / weekly reports",
+      "expected": "Approved three outputs only; daily prediction and weekly candidate training; no realtime training",
+      "status": "Blocked",
+      "actualEvidence": "No Learning Worker",
+      "owner": "Research #6"
+    },
+    {
+      "id": "QA-021",
+      "requirements": [
+        "Q18"
+      ],
+      "scenario": "Candidate model approval",
+      "expected": "Unreviewed candidate cannot replace active model; versioned reviewer approval",
+      "status": "Blocked",
+      "actualEvidence": "No model registry",
+      "owner": "Research #6"
+    },
+    {
+      "id": "QA-022",
+      "requirements": [
+        "Q16",
+        "Q18",
+        "Q19"
+      ],
+      "scenario": "Learning isolation",
+      "expected": "Separate least-privilege identity; no policy/task writes/dispatch; no execution token",
+      "status": "Blocked",
+      "actualEvidence": "No grants/service implementation",
+      "owner": "Platform #4/Research #6"
+    },
+    {
+      "id": "QA-023",
+      "requirements": [
+        "Q19"
+      ],
+      "scenario": "Cloud provider harness",
+      "expected": "Same versioned sanitized inputs, no client secrets; model choice after QA/Governance approval",
+      "status": "Blocked",
+      "actualEvidence": "Harness/dataset pending",
+      "owner": "Research #6"
+    },
+    {
+      "id": "QA-024",
+      "requirements": [
+        "Q20"
+      ],
+      "scenario": "Telegram alert only",
+      "expected": "Alerts delivered; no approval or dispatch via Telegram; WPF manual approval",
+      "status": "Blocked",
+      "actualEvidence": "No notification implementation",
+      "owner": "Platform #4"
+    },
+    {
+      "id": "QA-025",
+      "requirements": [
+        "Q21"
+      ],
+      "scenario": "Weekly report and operator insights",
+      "expected": "Lead report, operator read-only insights, auditor audit/replay; totals exactly match SQL/source; no-data shown explicitly",
+      "status": "Blocked",
+      "actualEvidence": "No reporting contract/DB",
+      "owner": "Platform #4/Research #6"
+    },
+    {
+      "id": "QA-026",
+      "requirements": [
+        "Q22"
+      ],
+      "scenario": "H1/H2/H3 end-to-end",
+      "expected": "All 3 MVP directions verified on agreed pilot; no unauthorized execution",
+      "status": "Blocked",
+      "actualEvidence": "Integration unavailable",
+      "owner": "All leads"
+    },
+    {
+      "id": "QA-027",
+      "requirements": [
+        "Q01",
+        "Q22"
+      ],
+      "scenario": "Windows WPF Release compile",
+      "expected": "Restore/build succeeds with 0 compiler errors/warnings",
+      "status": "PASS",
+      "actualEvidence": "Run 47051745499, job 144065133256: 0/0; selected SDK 11.0.100 (issue #17) https://github.com/chauhoangthuc/Mini-AIOps-System/actions/runs/47051745499",
+      "owner": "WPF #11"
+    },
+    {
+      "id": "QA-028",
+      "requirements": [
+        "Q03",
+        "Q22"
+      ],
+      "scenario": "Windows WPF runtime smoke",
+      "expected": "Launch/no API guidance/login dialog/exit without crash",
+      "status": "Not run",
+      "actualEvidence": "Windows runtime evidence requested #11",
+      "owner": "WPF #11"
+    },
+    {
+      "id": "QA-029",
+      "requirements": [
+        "Q03",
+        "Q04",
+        "Q09"
+      ],
+      "scenario": "WPF client 401/403/409/410 responses",
+      "expected": "Session expiry / error messages / refresh observed using approved mock or backend",
+      "status": "Not run",
+      "actualEvidence": "Windows runtime unavailable; draft interface",
+      "owner": "WPF #11"
+    },
+    {
+      "id": "QA-030",
+      "requirements": [
+        "Q03",
+        "Q19"
+      ],
+      "scenario": "Static client transport guard",
+      "expected": "Source restricts HTTP to loopback and allows HTTPS",
+      "status": "PASS",
+      "actualEvidence": "Static source scan only; no TLS/runtime proof",
+      "owner": "QA"
+    },
+    {
+      "id": "QA-031",
+      "requirements": [
+        "Q03",
+        "Q19"
+      ],
+      "scenario": "Static client redirects/cookies guard",
+      "expected": "Source disables automatic redirects and cookies",
+      "status": "PASS",
+      "actualEvidence": "Static source scan only",
+      "owner": "QA"
+    },
+    {
+      "id": "QA-032",
+      "requirements": [
+        "Q03"
+      ],
+      "scenario": "Static session token guard",
+      "expected": "Source rejects empty access token and sets bearer header",
+      "status": "PASS",
+      "actualEvidence": "Static source scan only",
+      "owner": "QA"
+    },
+    {
+      "id": "QA-033",
+      "requirements": [
+        "Q03"
+      ],
+      "scenario": "Static 401 handler",
+      "expected": "Source checks unauthorized and invokes session-expired event for active session",
+      "status": "PASS",
+      "actualEvidence": "Static source scan only; UI not tested",
+      "owner": "QA"
+    },
+    {
+      "id": "QA-034",
+      "requirements": [
+        "Q09",
+        "Q10"
+      ],
+      "scenario": "Static idempotency hook",
+      "expected": "Client source accepts and adds Idempotency-Key when supplied",
+      "status": "PASS",
+      "actualEvidence": "Static source scan only; no dedup proof",
+      "owner": "QA"
+    },
+    {
+      "id": "QA-035",
+      "requirements": [
+        "Q11"
+      ],
+      "scenario": "Static independent task and probe fields",
+      "expected": "IncidentDetail contains separate TaskStatus and ProbeResult fields",
+      "status": "PASS",
+      "actualEvidence": "Static DTO scan only; transition not tested",
+      "owner": "QA"
+    },
+    {
+      "id": "QA-036",
+      "requirements": [
+        "Q13",
+        "Q14"
+      ],
+      "scenario": "Static expired preview guard",
+      "expected": "Evidence DTO has expired preview marker before redacted preview",
+      "status": "PASS",
+      "actualEvidence": "Static DTO scan only; no backend privacy proof",
+      "owner": "QA"
+    },
+    {
+      "id": "QA-037",
+      "requirements": [
+        "Q03",
+        "Q09",
+        "Q10",
+        "Q11",
+        "Q12",
+        "Q13",
+        "Q15",
+        "Q21"
+      ],
+      "scenario": "Fixture manifest integrity",
+      "expected": "Every scenario fixture maps to existing matrix ID, contains synthetic input and expected result",
+      "status": "PASS",
+      "actualEvidence": "Fixture validation only; no product executed",
+      "owner": "QA"
+    }
+  ]
+}
