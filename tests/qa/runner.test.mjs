@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { test } from 'node:test';
 import { disposition, fixturesResolve, parseGuards } from './run-acceptance.mjs';
 
@@ -57,5 +60,22 @@ test('unsupported execution layer and missing output exit nonzero', () => {
     const child = spawnSync(process.execPath, ['tests/qa/run-acceptance.mjs', ...args], { encoding: 'utf8' });
     assert.equal(child.status, 1);
     assert.equal(child.stdout, '');
+  }
+});
+
+test('a clean CRLF checkout preserves historical evidence and runs both layers', t => {
+  const temp = mkdtempSync(join(tmpdir(), 'qa-checkout-'));
+  t.after(() => rmSync(temp, { recursive: true, force: true, maxRetries: 3 }));
+  const repo = join(temp, 'repo');
+  execFileSync('git', ['clone', '--quiet', '--shared', '--no-checkout', '.', repo]);
+  execFileSync('git', ['config', 'core.autocrlf', 'true'], { cwd: repo });
+  execFileSync('git', ['checkout', '--quiet', '--detach', 'HEAD'], { cwd: repo });
+  assert.match(readFileSync(join(repo, 'tests/qa/evidence-dispatch-01.json'), 'utf8'), /\r\n/);
+  for (const [layer, passed, unselected] of [['static', 8, 6], ['fixture', 1, 13]]) {
+    const output = join(temp, layer + '.json');
+    execFileSync(process.execPath, ['tests/qa/run-acceptance.mjs', '--layer', layer, '--output', output],
+      { cwd: repo });
+    assert.deepEqual(JSON.parse(readFileSync(output, 'utf8')).totals,
+      { PASS: passed, FAIL: 0, BLOCKED: 38, NOT_RUN: unselected });
   }
 });

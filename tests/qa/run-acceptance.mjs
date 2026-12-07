@@ -109,8 +109,11 @@ function run(layer) {
   requireCheck(matrixArchive === qa + 'acceptance-matrix.v0.1.json' &&
     evidenceArchive === qa + 'evidence-dispatch-01.json', 'archive path');
   const archived = path => {
+    // The clean-input checks guard the working tree. Compare committed blobs
+    // here so checkout line endings cannot change the archive identity.
+    requireCheck(git('rev-parse', testedSha + ':' + path) ===
+      git('rev-parse', archiveSha + ':' + path), 'archive content changed');
     const historical = git('show', archiveSha + ':' + path);
-    requireCheck(readFileSync(path, 'utf8') === historical, 'archive content changed');
     return JSON.parse(historical);
   };
   const oldMatrix = archived(matrixArchive);
