@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
+using System.Text.Json;
 using ChatOps.Model;
 
 namespace ChatOps.Services;
@@ -9,6 +10,12 @@ namespace ChatOps.Services;
 /// <summary>Adapter for the proposed /api/v1 contract. A new instance owns each sign-in session.</summary>
 public sealed class GuardianApi : IDisposable
 {
+    private static readonly JsonSerializerOptions DeviceJson = new(JsonSerializerDefaults.Web)
+    {
+        RespectRequiredConstructorParameters = true,
+        RespectNullableAnnotations = true
+    };
+
     private readonly HttpClient client = new(new HttpClientHandler { AllowAutoRedirect = false, UseCookies = false })
         { Timeout = TimeSpan.FromSeconds(20) };
     private readonly CancellationTokenSource lifetime = new();
@@ -72,8 +79,11 @@ public sealed class GuardianApi : IDisposable
         }
 
         var route = $"devices?q={Id(query)}&page={page}" + (onlineOnly ? "&online=true" : "");
-        var result = await Get<Page<Device>>(route, cancellationToken);
-        return result.Items != null ? result : throw new FormatException("Phản hồi thiếu danh sách thiết bị.");
+        using var response = await Send(HttpMethod.Get, route, cancellationToken: cancellationToken);
+        var result = await response.Content.ReadFromJsonAsync<Page<Device>>(DeviceJson, cancellationToken);
+        if (result?.Items is null || result.Items.Any(device => device is null))
+            throw new FormatException("Phản hồi thiếu danh sách hoặc thông tin thiết bị.");
+        return result;
     }
 
     public async Task<DeviceDetail?> GetDeviceDetail(Device row)
