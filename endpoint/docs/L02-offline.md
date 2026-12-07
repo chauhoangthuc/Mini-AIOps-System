@@ -3,10 +3,13 @@
 Cloud producer verification uses Linux x86_64 CPython 3.12.14. The Endpoint
 Lead proposes CPython 3.13.x. The earlier producer run used Linux 3.13.5.
 The lock includes a resolved Windows AMD64 CPython 3.13 wheel set, including
-the psutil 7.2.2 Windows ABI3 wheel. Wheel resolution verifies availability
-and hashes. Windows runtime and the production interpreter decision remain
-pending. Delivery and QA should agree on the exact supported patch and
-architecture before the L02 run.
+the psutil 7.2.2 Windows ABI3 wheel. Phase 01 reproduced the offline suite on Windows
+x64 build 26200 with workspace-local CPython 3.13.9 (NuGet Python), pip 25.2,
+setuptools 80.9.0 and wheel 0.45.1. All 12 Windows dependency wheels from
+PyPI matched the hash manifest. The full suite passed 21 tests, including
+13 fixture tests. The validator accepted four payloads and pip check passed.
+The isolated build produced the 0.1.0 wheel. Delivery and QA still need to
+approve the production interpreter patch, runtime bundle and WIN-01 scope.
 
 ## Offline commands
 
@@ -54,7 +57,7 @@ probe time budget and the approved demo specification.
 
 The schemas in `fixtures/agent-contract.json` are the four relevant
 unmodified components from `contracts/v1/openapi.json` at Platform
-`75628d073f8bd86e82314764d36a55f9b1762438`. The excerpt records the source
+`1c8a55272d5c38260b40b5d11112cdd470cda171`. The four components match draft.1 and draft.2 exactly. The excerpt records the source
 file SHA-256. The OAS 3.0 validator checks these components, including
 nullable metrics and date-time. The synthetic policy uses 15 s heartbeat,
 30 s sample, a 45 s heartbeat window, a 90 s sample window, a 30 s probe

@@ -6,12 +6,9 @@ fixture states are **not** the Platform wire contract.
 
 ## Local tests
 
-From `endpoint/`, in an isolated Python environment:
-
-```sh
-python -m pip install -e .
-python -m unittest discover -s tests -v
-```
+Follow the [offline test instructions](docs/L02-offline.md) to install the build,
+runtime and test locks in an isolated environment, then run the fixture validator
+and the full unit suite from `endpoint/`.
 
 END-01: `collect(disk_path)` reads CPU, RAM and the explicitly selected disk's
 usage percentages with an ISO-8601 UTC sample-start timestamp. `None` means
@@ -34,8 +31,8 @@ A healthy probe does not itself close an incident; Backend owns resolution.
 ## Evidence and gates
 
 Unit tests use mocks and synthetic timestamps, including the HTTP connection.
-No Windows host, real demo application, service installation, network integration
-or QA sign-off is claimed. Delivery #8 must provide first authorized Windows host,
+See the L02 handoff for Windows fixture evidence. Live telemetry, the real
+demo application and independent QA acceptance remain pending. Delivery #8 must provide first authorized Windows host,
 Python/runtime permission and the demo health specification. Platform #4 must
 provide the reviewed agent contract. QA #7 reviews the fixtures and lab evidence.
 Run one host before expanding to three. No control actions in this foundation.
