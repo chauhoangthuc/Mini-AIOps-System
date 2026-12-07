@@ -34,12 +34,54 @@ public sealed class DeviceEditor(GuardianApi api, Device? device, bool deleting)
         Saved=true; Close();
     });
 }
-public sealed class DeviceModel(MainWindowViewModel shell,Device device) : DialogModel(shell.Api,"Chi tiết thiết bị")
+public sealed class DeviceModel(MainWindowViewModel shell, Device device) : DialogModel(shell.Api,
+    shell.Api.DeviceFixture ? "Chi tiết thiết bị (fixture)" : "Chi tiết thiết bị")
 {
+    public Device Row { get; } = device;
     public DeviceDetail? Data { get; private set; }
-    public Command Open => Work(p=>shell.ShowIncident((Incident)p!),p=>p is Incident);
-    public Command Refresh=>Work(_=>Load());
-    public async Task Load() { Data=await Api.Get<DeviceDetail>("devices/"+GuardianApi.Id(device.DeviceId)); Notify(nameof(Data)); }
+    public string LastSeen => Device.DisplayTime(Data?.LastSeenAt);
+    public string Disk => Device.DisplayPercent(Data?.DiskPct);
+    public string AppHealth => Data?.AppHealth switch
+    {
+        "healthy" => "Khỏe",
+        "unhealthy" => "Không khỏe",
+        _ => "Chưa xác định"
+    };
+    public bool HasCpuTrend => HasSamples(Data?.CpuTrend);
+    public bool HasRamTrend => HasSamples(Data?.RamTrend);
+    public bool HasDiskTrend => HasSamples(Data?.DiskTrend);
+    public Command Refresh => Work(_ => Load(), _ => Api.DeviceFixture);
+
+    public async Task Load()
+    {
+        Data = null;
+        NotifyDetail();
+        try
+        {
+            Data = await Api.GetDeviceDetail(Row);
+            NotifyDetail();
+            if (Data == null) Message = Api.DeviceFixture
+                ? "Fixture chỉ có dữ liệu từ danh sách cho thiết bị này."
+                : "Chỉ có dữ liệu từ danh sách. API chi tiết thiết bị chưa khả dụng.";
+        }
+        catch (Exception error)
+        {
+            Message = GuardianApi.DeviceReadError(error);
+        }
+    }
+
+    private static bool HasSamples(PointSample[]? trend) => trend?.Any(sample => sample.Value.HasValue) == true;
+
+    private void NotifyDetail()
+    {
+        Notify(nameof(Data));
+        Notify(nameof(LastSeen));
+        Notify(nameof(Disk));
+        Notify(nameof(AppHealth));
+        Notify(nameof(HasCpuTrend));
+        Notify(nameof(HasRamTrend));
+        Notify(nameof(HasDiskTrend));
+    }
 }
 public sealed class IncidentModel(MainWindowViewModel shell, Incident row) : DialogModel(shell.Api,"Chi tiết sự cố")
 {

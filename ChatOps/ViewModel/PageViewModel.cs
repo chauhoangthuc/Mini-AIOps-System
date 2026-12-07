@@ -8,7 +8,7 @@ public abstract class PageViewModel(MainWindowViewModel shell, SectionId id, str
     protected MainWindowViewModel Shell { get; } = shell;
     public SectionId Id { get; } = id;
     public string Title { get; } = title;
-    public Command Refresh => Work(_ => Load(), _ => Api.Session != null);
+    public virtual Command Refresh => Work(_ => Load(), _ => Api.Session != null);
     public abstract Task Load();
 }
 public sealed class OverviewViewModel(MainWindowViewModel shell) : PageViewModel(shell, SectionId.Overview,"Tổng quan")
@@ -44,23 +44,98 @@ public abstract class ListPage<T>(MainWindowViewModel shell, SectionId id, strin
         Message = Items.Length == 0 ? "Không có kết quả phù hợp." : "";
     }
 }
-public sealed class DevicesViewModel(MainWindowViewModel shell) : ListPage<Device>(shell,SectionId.Devices,"Thiết bị")
+public sealed class DevicesViewModel(MainWindowViewModel shell) : PageViewModel(shell, SectionId.Devices, "Thiết bị")
 {
+    private CancellationTokenSource? activeRequest;
+    private Page<Device>? results;
+    private string appliedQuery = "";
     private bool onlineOnly;
-    public bool OnlineOnly { get=>onlineOnly; set=>Set(ref onlineOnly,value); }
-    protected override string Route => OnlineOnly ? "devices?online=true" : "devices";
-    public Command Open => Work(p => Shell.ShowDevice((Device)p!),p => p is Device);
-    public Command Edit => Work(async p => {
-        var editor = new DeviceEditor(Api, p as Device, false);
-        Shell.Dialog(editor); if (editor.Saved) await Fetch(1);
-    },p => p is Device d ? d.AllowedActions?.Contains("update")==true : Api.Session?.AllowedActions?.Contains("createDevice")==true);
-    public Command EditSelected => Work(async p => {
-        var editor=new DeviceEditor(Api,Selected!,false); Shell.Dialog(editor); if(editor.Saved) await Load();
-    },p=>Selected?.AllowedActions?.Contains("update")==true);
-    public Command Remove => Work(async p => {
-        var editor = new DeviceEditor(Api,(Device)p!,true);
-        Shell.Dialog(editor); if (editor.Saved) await Fetch(1);
-    },p => p is Device d && d.AllowedActions?.Contains("delete")==true);
+    private string query = "";
+    private bool isLoading;
+
+    public Device[] Items => results?.Items ?? [];
+    public int Number { get; private set; } = 1;
+    public bool HasMore => results?.HasMore == true;
+    public bool IsLoading { get => isLoading; private set => Set(ref isLoading, value); }
+    public string Query { get => query; set => Set(ref query, value); }
+    public bool OnlineOnly
+    {
+        get => onlineOnly;
+        set
+        {
+            if (onlineOnly == value) return;
+            Set(ref onlineOnly, value);
+            _ = ApplySearch();
+        }
+    }
+
+    public override Command Refresh => new(p => _ = Load(), _ => Api.CanReadDevices);
+    public Command Search => new(p => _ = ApplySearch(), _ => Api.CanReadDevices);
+    public Command Next => new(p => _ = Fetch(Number + 1), _ => !IsLoading && HasMore && Api.CanReadDevices);
+    public Command Previous => new(p => _ = Fetch(Number - 1), _ => !IsLoading && Number > 1 && Api.CanReadDevices);
+    public Command Open => new(p => Shell.ShowDevice((Device)p!),
+        p => p is Device device && !IsLoading && Api.CanReadDevices && Items.Contains(device));
+
+    public override Task Load() => Fetch(Number);
+
+    internal void PrepareOnlineFilter()
+    {
+        Query = appliedQuery = "";
+        Number = 1;
+        Notify(nameof(Number));
+        Set(ref onlineOnly, true, nameof(OnlineOnly));
+    }
+
+    internal void CancelLoad() => activeRequest?.Cancel();
+
+    private Task ApplySearch()
+    {
+        appliedQuery = Query.Trim();
+        return Fetch(1);
+    }
+
+    private async Task Fetch(int page)
+    {
+        if (!Api.CanReadDevices) return;
+        using var request = new CancellationTokenSource();
+        var previous = activeRequest;
+        activeRequest = request;
+        previous?.Cancel();
+
+        IsLoading = true;
+        Number = page;
+        Notify(nameof(Number));
+        SetResults(null);
+        Message = "Đang tải thiết bị…";
+        try
+        {
+            var response = await Api.GetDevices(appliedQuery, page, OnlineOnly, request.Token);
+            if (!ReferenceEquals(activeRequest, request) || request.IsCancellationRequested || !Api.CanReadDevices) return;
+
+            SetResults(response);
+            Message = response.Items.Length == 0 ? "Không có thiết bị phù hợp." : "";
+        }
+        catch (Exception error)
+        {
+            if (ReferenceEquals(activeRequest, request) && !request.IsCancellationRequested && Api.CanReadDevices)
+                Message = GuardianApi.DeviceReadError(error);
+        }
+        finally
+        {
+            if (ReferenceEquals(activeRequest, request))
+            {
+                activeRequest = null;
+                IsLoading = false;
+            }
+        }
+    }
+
+    private void SetResults(Page<Device>? response)
+    {
+        results = response;
+        Notify(nameof(Items));
+        Notify(nameof(HasMore));
+    }
 }
 public sealed class IncidentsViewModel(MainWindowViewModel shell) : ListPage<Incident>(shell,SectionId.Incidents,"Sự cố")
 {

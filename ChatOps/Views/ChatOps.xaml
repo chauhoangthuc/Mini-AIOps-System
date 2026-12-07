@@ -5,7 +5,7 @@
   <DockPanel>
     <Border DockPanel.Dock="Top" BorderBrush="{StaticResource BorderBrushSubtle}" BorderThickness="0,0,0,1" Padding="18,8">
       <DockPanel>
-        <Button DockPanel.Dock="Right" Content="{Binding SessionAction}" Command="{Binding Account}" Style="{StaticResource SecondaryButton}"/>
+        <Button DockPanel.Dock="Right" Content="{Binding SessionAction}" Command="{Binding Account}" Style="{StaticResource SecondaryButton}" Visibility="{Binding ShowAccount,Converter={StaticResource Visible}}"/>
         <TextBlock DockPanel.Dock="Right" Text="{Binding Identity}" Margin="12,0" VerticalAlignment="Center"/>
         <TextBlock Text="⬡   ChatOps Guardian" FontSize="20" FontWeight="SemiBold" VerticalAlignment="Center"/>
       </DockPanel>
@@ -16,14 +16,14 @@
         <TextBlock.Style>
           <Style TargetType="TextBlock">
             <Style.Triggers>
-              <DataTrigger Binding="{Binding SignedIn}" Value="True">
+              <DataTrigger Binding="{Binding CanViewPages}" Value="True">
                 <Setter Property="Visibility" Value="Collapsed"/>
               </DataTrigger>
             </Style.Triggers>
           </Style>
         </TextBlock.Style>
       </TextBlock>
-      <DockPanel Visibility="{Binding SignedIn,Converter={StaticResource Visible}}">
+      <DockPanel Visibility="{Binding CanViewPages,Converter={StaticResource Visible}}">
         <DockPanel DockPanel.Dock="Top">
           <Button Content="Tải lại" DockPanel.Dock="Right" Style="{StaticResource SecondaryButton}" Command="{Binding SelectedPage.Refresh}"/>
           <TextBlock Margin="0,3" TextWrapping="Wrap" Text="{Binding SelectedPage.Title}" Style="{StaticResource PageTitle}"/>
