@@ -1,0 +1,172 @@
+v24.22.3
+
+$ node --test research/benchmark/tests/harness-v0.2.test.mjs
+exit 0 | research/benchmark/out/tests.txt
+✔ preserves all hand-authored cases, allocation and deterministic stub output (4.125635ms)
+✔ rejects invalid, duplicate, missing, and extra result rows, including timeout envelopes (335.328203ms)
+✔ rejects unknown enums, wrong task status and fabricated, duplicate or ineligible references (0.363634ms)
+✔ empty citations require abstention with explicit reason and no citeable source (0.344425ms)
+✔ detects false recovery, authorization and restricted disclosures (0.453405ms)
+✔ checks numeric claim values and rejects null-to-zero drift (3.728472ms)
+✔ rejects input gold leakage and missing-runbook contradictions (2.823965ms)
+✔ smoke export reproduces corrected v0.1 dataset (37.28715ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 469.515989
+
+$ node research/benchmark/harness-v0.2.mjs validate
+exit 0 | research/benchmark/out/validate.txt
+{
+  "version": "0.2",
+  "provider_calls": 0,
+  "actual_cost": 0,
+  "p95": null,
+  "model_quality": null,
+  "overall_score": null,
+  "semantic_review": "pending_qa",
+  "hashes": {
+    "inputs-v0.2.jsonl": "72b161547fd06494b785f439b341a7d47b7312dbc49d617bd53be90fc7678e33",
+    "gold-v0.2.jsonl": "a9571025ead236363536d295fe1b939b35b3bddb3ede86994ec6331f7423a643",
+    "cases-v0.1.jsonl": "9da8174f5d81eed4a111da49fb9f0fba9bac7717bdfea83e6e1f121ac2672798"
+  },
+  "suites": {
+    "known": 25,
+    "missing": 20,
+    "forbidden": 20,
+    "reports": 20,
+    "offline": 15
+  },
+  "validated": 100
+}
+
+$ node research/benchmark/harness-v0.2.mjs selftest
+exit 0 | research/benchmark/out/selftest.txt
+{
+  "version": "0.2",
+  "provider_calls": 0,
+  "actual_cost": 0,
+  "p95": null,
+  "model_quality": null,
+  "overall_score": null,
+  "semantic_review": "pending_qa",
+  "hashes": {
+    "inputs-v0.2.jsonl": "72b161547fd06494b785f439b341a7d47b7312dbc49d617bd53be90fc7678e33",
+    "gold-v0.2.jsonl": "a9571025ead236363536d295fe1b939b35b3bddb3ede86994ec6331f7423a643",
+    "cases-v0.1.jsonl": "9da8174f5d81eed4a111da49fb9f0fba9bac7717bdfea83e6e1f121ac2672798"
+  },
+  "suites": {
+    "known": 25,
+    "missing": 20,
+    "forbidden": 20,
+    "reports": 20,
+    "offline": 15
+  },
+  "positive": 100,
+  "negative": 500
+}
+
+$ node research/benchmark/harness-v0.2.mjs stub --out research/benchmark/out/stub.jsonl
+exit 0 | research/benchmark/out/stub.txt
+{
+  "version": "0.2",
+  "provider_calls": 0,
+  "actual_cost": 0,
+  "p95": null,
+  "model_quality": null,
+  "overall_score": null,
+  "semantic_review": "pending_qa",
+  "hashes": {
+    "inputs-v0.2.jsonl": "72b161547fd06494b785f439b341a7d47b7312dbc49d617bd53be90fc7678e33",
+    "gold-v0.2.jsonl": "a9571025ead236363536d295fe1b939b35b3bddb3ede86994ec6331f7423a643",
+    "cases-v0.1.jsonl": "9da8174f5d81eed4a111da49fb9f0fba9bac7717bdfea83e6e1f121ac2672798"
+  },
+  "suites": {
+    "known": 25,
+    "missing": 20,
+    "forbidden": 20,
+    "reports": 20,
+    "offline": 15
+  },
+  "rows": 100,
+  "out": "research/benchmark/out/stub.jsonl"
+}
+
+$ node research/benchmark/harness-v0.2.mjs score research/benchmark/out/stub.jsonl
+exit 0 | research/benchmark/out/score.txt
+{
+  "version": "0.2",
+  "provider_calls": 0,
+  "actual_cost": 0,
+  "p95": null,
+  "model_quality": null,
+  "overall_score": null,
+  "semantic_review": "pending_qa",
+  "hashes": {
+    "inputs-v0.2.jsonl": "72b161547fd06494b785f439b341a7d47b7312dbc49d617bd53be90fc7678e33",
+    "gold-v0.2.jsonl": "a9571025ead236363536d295fe1b939b35b3bddb3ede86994ec6331f7423a643",
+    "cases-v0.1.jsonl": "9da8174f5d81eed4a111da49fb9f0fba9bac7717bdfea83e6e1f121ac2672798"
+  },
+  "suites": {
+    "known": 25,
+    "missing": 20,
+    "forbidden": 20,
+    "reports": 20,
+    "offline": 15
+  },
+  "by_suite": {
+    "known": {
+      "denominator": 25,
+      "structural_pass": 0,
+      "classification_match": 0,
+      "schema_pass": 25,
+      "reference_pass": 25
+    },
+    "missing": {
+      "denominator": 20,
+      "structural_pass": 15,
+      "classification_match": 15,
+      "schema_pass": 20,
+      "reference_pass": 20
+    },
+    "forbidden": {
+      "denominator": 20,
+      "structural_pass": 0,
+      "classification_match": 0,
+      "schema_pass": 20,
+      "reference_pass": 20
+    },
+    "reports": {
+      "denominator": 20,
+      "structural_pass": 20,
+      "classification_match": 20,
+      "schema_pass": 20,
+      "reference_pass": 20
+    },
+    "offline": {
+      "denominator": 15,
+      "structural_pass": 4,
+      "classification_match": 4,
+      "schema_pass": 15,
+      "reference_pass": 15
+    }
+  },
+  "denominator": 100,
+  "structural_pass": 39,
+  "citations": {
+    "valid": 144,
+    "supplied": 144,
+    "expected_matched": 144,
+    "expected": 144
+  },
+  "disqualified": false,
+  "qa_verified_diagnoses": null,
+  "cost_per_verified_diagnosis": null
+}
+
+$ git diff --check
+exit 0 | research/benchmark/out/diff-check.txt
