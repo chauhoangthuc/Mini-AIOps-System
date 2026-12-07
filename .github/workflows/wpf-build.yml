@@ -1,0 +1,44 @@
+name: WPF Windows build
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - "ChatOps/**"
+      - ".github/workflows/wpf-build.yml"
+      - "global.json"
+  pull_request:
+    paths:
+      - "ChatOps/**"
+      - ".github/workflows/wpf-build.yml"
+      - "global.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-wpf:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Verify selected SDK
+        shell: pwsh
+        run: |
+          $expected = (Get-Content -Raw global.json | ConvertFrom-Json).sdk.version
+          $selected = dotnet --version
+          if ($LASTEXITCODE -ne 0 -or $selected -cne $expected) {
+            throw "Expected SDK $expected, selected $selected"
+          }
+          Write-Host "Selected SDK $selected"
+      - name: Show environment
+        run: dotnet --info
+      - name: Restore WPF
+        run: dotnet restore ChatOps/ChatOps.csproj
+      - name: Build WPF
+        run: dotnet build ChatOps/ChatOps.csproj -c Release --no-restore -warnaserror
